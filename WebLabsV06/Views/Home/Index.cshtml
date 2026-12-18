@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = "Пассажирский поезд"; }
+<h1>@ViewData["Text"]</h1>
+<h2>Вагоны поезда</h2>
+<ol type="A">
+@for (int i = 1; i < 5; i++)
+{
+    <li>вагон @i</li>
+}
+</ol>
+<hr />
+<h2>Форма</h2>
+<form method="get">
+    <div class="offset-sm-2">
+        <div class="form-check"><input type="checkbox" class="form-check-input" name="chk1" id="chk1"><label for="chk1">Багаж</label></div>
+        <div class="form-check"><input type="checkbox" class="form-check-input" name="chk2" id="chk2"><label for="chk2">Постельное бельё</label></div>
+        <div class="form-check form-check-inline"><input type="radio" class="form-check-input" name="radio" value="1" checked>Сидячий</div>
+        <div class="form-check form-check-inline"><input type="radio" class="form-check-input" name="radio" value="2">Плацкарт</div>
+        <div class="form-check form-check-inline"><input type="radio" class="form-check-input" name="radio" value="3">Купе</div>
+    </div>
+    <div class="form-group row mt-3"><label class="col-sm-2">Логин:</label><div class="col-sm-10"><input class="form-control" name="login" placeholder="Введите имя"></div></div>
+    <div class="form-group row"><label class="col-sm-2">Пароль:</label><div class="col-sm-10"><input type="password" class="form-control" name="pass" placeholder="Введите пароль"></div></div>
+    <div class="form-group"><select name="item" asp-items='ViewData["Lst"] as SelectList'></select></div>
+    <button type="submit" class="btn btn-info">Отправить</button>
+</form>
